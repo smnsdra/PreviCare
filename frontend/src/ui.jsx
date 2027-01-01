@@ -18,7 +18,7 @@ export const Video = ({ name, label, logo }) => {
     '(prefers-reduced-motion: reduce)'
   ).matches
 
-  const logoUrl = asset('assets/logos/logo.svg')
+  const logoUrl = asset('https://smnsdra.github.io/PreviCare/frontend/public/assets/logos/logo.svg')
   const videoUrl = asset(`assets/videos/${name}.mp4`)
 
   if (bad && logo) {
