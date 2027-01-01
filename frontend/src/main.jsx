@@ -52,7 +52,7 @@ function App() {
     }
   }, [open])
 
-  const logoUrl = 'https://smnsdra.github.io/PreviCare/assets/logos/logo.svg'
+  const logoUrl = 'https://smnsdra.github.io/PreviCare/frontend/public/assets/logos/logo.svg'
 
   const links = nav.map(([to, n]) => (
     <NavLink
