@@ -1,0 +1,5 @@
+// Shapes taken from the PreviCare identity file
+export const Rings=({c=''})=><svg aria-hidden viewBox="0 0 100 100" fill="none" strokeLinecap="round" className={'pointer-events-none absolute '+c}><path d="M82 22A44 44 0 1 0 90 72" stroke="#37C3E8" strokeWidth="10"/><path d="M68 40A20 20 0 1 0 68 62" stroke="#ACD036" strokeWidth="9"/></svg>
+export const Dots=({c=''})=><svg aria-hidden viewBox="0 0 200 120" fill="#ACD036" className={'pointer-events-none absolute '+c}><circle cx="50" cy="75" r="22"/><circle cx="105" cy="45" r="14" opacity=".7"/><circle cx="150" cy="70" r="8"/></svg>
+export const Loops=({c=''})=><svg aria-hidden viewBox="0 0 200 120" fill="none" strokeWidth="12" className={'pointer-events-none absolute '+c}><circle cx="75" cy="60" r="36" stroke="#ACD036"/><circle cx="122" cy="60" r="36" stroke="#37C3E8" opacity=".8"/></svg>
+export const Wave=({fill='#D6F1FA',c=''})=><svg aria-hidden viewBox="0 0 1200 90" preserveAspectRatio="none" className={'block h-[90px] w-full '+c}><path d="M0 60C250-20 420 100 700 45S1050 10 1200 50V90H0Z" fill={fill}/></svg>
