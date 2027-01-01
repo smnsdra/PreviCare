@@ -1,3 +1,4 @@
+
 name: Deploy PreviCare Frontend
 
 on:
@@ -23,6 +24,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Show deployment source
+        run: |
+          echo "Commit being deployed:"
+          git log -1 --oneline
+          echo "Commit SHA: $GITHUB_SHA"
+
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
@@ -37,6 +44,23 @@ jobs:
       - name: Build frontend
         working-directory: frontend
         run: npm run build
+
+      - name: Verify built assets
+        working-directory: frontend
+        run: |
+          echo "=== Logo file ==="
+          if test -f dist/assets/logos/logo.svg; then
+            echo "LOGO EXISTS"
+          else
+            echo "LOGO MISSING"
+            exit 1
+          fi
+
+          echo "=== Video file ==="
+          find dist -type f -iname '*intro-motion*'
+
+          echo "=== Logo references in built JavaScript ==="
+          grep -R -n -o -E '.{0,100}(frontend/public/assets/logos/logo.svg|/PreviCare/assets/logos/logo.svg|assets/logos/logo.svg).{0,100}' dist/assets --include='*.js' || true
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
